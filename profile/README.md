@@ -1,24 +1,54 @@
-# pharoswatch
+# PharosWatch
 
-Open-source tools that check the health and correctness of Zcash light-wallet servers, so wallet users, wallet developers and server operators can see problems before payments fail.
+**Open-source health and correctness checks for Zcash light-wallet servers.**
+
+## The problem
+
+Zcash light wallets do not download the whole chain. They ask a light-wallet server for it. If that server is wrong, the wallet is wrong, and "online" does not tell you enough:
+
+- A server can answer requests while it is **stuck behind** the rest of the network.
+- A server can report the latest height and still **fail to serve blocks**.
+- A server can run node software that is **close to its end of support**.
 
 ## What we are building
 
-A Zcash wallet relies on a light-wallet server to see the chain. A server can look online while it is stuck behind, or report the latest height while failing to serve blocks. We are building tools that catch both.
-
-- **Now:** a first version of the monitor, ten conformance checks and a dashboard.
-- **Next:** run the monitor continuously and publish its history.
-- **Then:** check more server implementations, add alerts and upgrade or expiry warnings, and test the reference deployment end to end.
-
-This is early work. The monitor has no long-running history yet, and the deployment kit has not been run end to end.
-
-## Repositories
-
-| Repo | What it is |
+| Tool | Question it answers |
 |---|---|
-| [monitor](https://github.com/pharoswatch/monitor) | Probes public servers on a schedule; detects stuck chains, old consensus branches and nodes near end of support; serves a JSON API and Prometheus metrics |
-| [conformance](https://github.com/pharoswatch/conformance) | `lwd-conformance`: read-only checks that a server answers the lightwallet-protocol consistently |
-| [web](https://github.com/pharoswatch/web) | Next.js dashboard that reads the monitor's API |
-| [deploy](https://github.com/pharoswatch/deploy) | Reference deployment (Zebra, lightwalletd, Caddy) with security and operations runbooks |
+| [monitor](https://github.com/PharosWatch/monitor) | Which servers are up, caught up and on the current consensus branch? |
+| [conformance](https://github.com/PharosWatch/conformance) | Does this server answer the wallet protocol consistently? |
+| [web](https://github.com/PharosWatch/web) | How can anyone see the results at a glance? |
+| [deploy](https://github.com/PharosWatch/deploy) | How do you run a server with sensible defaults? |
 
-Everything is MIT licensed. The monitor and checks are read-only and never send transactions. Not affiliated with the Zcash Foundation, ECC or any server operator.
+```
+light-wallet servers ──gRPC, read-only──► monitor ──/api/status──► web
+          ▲
+          └───────────── conformance (run on demand)
+
+deploy: Zebra + lightwalletd + Caddy, for running your own server
+```
+
+## A first sample
+
+One round of probes against public servers on 18 December 2026, from one machine, found one server far behind the chain tip and one that could not serve a block although it reported the tip. A single sample is not an uptime measurement or a ranking of operators.
+
+## Where we are
+
+| Stage | Contents |
+|---|---|
+| **Built** | First versions of the monitor, ten conformance checks and the dashboard |
+| **Next** | Run the monitor continuously and publish its history |
+| **Planned** | More server implementations, alerts, upgrade and expiry warnings |
+| **Not yet verified** | The deployment kit has not been run end to end |
+
+## Principles
+
+- **Read-only.** The monitor and checks never send transactions.
+- **Honest results.** No claim without data we can publish.
+- **Neutral** across server implementations.
+- **Opt-out.** Operators can ask to be removed from public listing.
+
+## Get involved
+
+Report a bug or dispute a check result by opening an issue in the relevant repository. Everything is MIT licensed.
+
+*Not affiliated with the Zcash Foundation, ECC or any server operator.*

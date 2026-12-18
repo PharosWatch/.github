@@ -1,12 +1,12 @@
-# pharoswatch
+# .github
 
-Open-source tools that check the health and correctness of Zcash light-wallet servers, so wallet users, wallet developers and server operators can see problems before payments fail.
+Shared files for the [PharosWatch](https://github.com/PharosWatch) organisation.
 
-| Repo | What it is |
+| Path | Purpose |
 |---|---|
-| [monitor](https://github.com/pharoswatch/monitor) | Probes public servers on a schedule; detects stuck chains, old consensus branches and nodes near end of support; serves a JSON API and Prometheus metrics |
-| [conformance](https://github.com/pharoswatch/conformance) | `lwd-conformance`: read-only checks that a server answers the lightwallet-protocol consistently |
-| [web](https://github.com/pharoswatch/web) | Next.js dashboard that reads the monitor's API |
-| [deploy](https://github.com/pharoswatch/deploy) | Reference deployment (Zebra, lightwalletd, Caddy) with security and operations runbooks |
-
-Everything is MIT licensed. The monitor and checks are read-only and never send transactions. Not affiliated with the Zcash Foundation, ECC or any server operator.
+| `profile/README.md` | The organisation's front page |
+| `.github/workflows/` | Reusable CI for the Python and Node repositories |
+| `ISSUE_TEMPLATE/`, `PULL_REQUEST_TEMPLATE.md` | Default templates |
+| `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` | Default project policies |
+| `docs/ARCHITECTURE.md` | How the tools fit together |
+| `docs/ORG.md` | What each repository owns |
