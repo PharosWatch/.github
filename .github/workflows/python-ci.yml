@@ -1,0 +1,22 @@
+# Reusable workflow. Call it from a repo with:
+#   jobs: { ci: { uses: pharoswatch/.github/.github/workflows/python-ci.yml@main } }
+name: python-ci
+on:
+  workflow_call:
+    inputs:
+      python-versions:
+        type: string
+        default: '["3.11", "3.13"]'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ${{ fromJSON(inputs.python-versions) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python-version }}" }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
