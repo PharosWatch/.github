@@ -35,7 +35,7 @@ One round of probes against public servers on 18 December 2026, from one machine
 
 | Stage | Contents |
 |---|---|
-| **Built** | First versions of the monitor, ten conformance checks and the dashboard |
+| **Built** | First versions of the monitor, twelve conformance checks and the dashboard |
 | **Next** | Run the monitor continuously and publish its history |
 | **Planned** | More server implementations, alerts, upgrade and expiry warnings |
 | **Not yet verified** | The deployment kit has not been run end to end |
