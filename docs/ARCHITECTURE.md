@@ -16,7 +16,7 @@
 | Component | Job | Data it keeps |
 |---|---|---|
 | monitor | Every interval, call `GetLightdInfo` and `GetLatestBlock` on each configured server. Decide up or down (reachable and within `max_lag_blocks` of the highest block on the same chain). Flag servers on a minority consensus branch and nodes near or past their support end | Probe history in SQLite (35 days) |
-| conformance | Run ten read-only checks against one server: info fields, tip agreement, block, block range hash chain, hash agreement, tree state, latest tree state, subtree roots, error on unknown block | None; prints a table or JSON |
+| conformance | Run 13 read-only checks per server: info fields, latest block, tip agreement, block, block range hash chain, hash agreement, transaction lookup, tree state, tree state against the served block, older block samples, latest tree state, subtree roots, error on unknown block (advisory) | None; prints a table or JSON |
 | web | Fetch `/api/status` on the server side, render summary, table and warnings | None |
 | deploy | Run Zebra, lightwalletd and Caddy for our own reference server | Node data volume |
 
